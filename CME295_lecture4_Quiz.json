@@ -1,0 +1,422 @@
+[
+  {
+    "question_nr": 401,
+    "question_content": "What is the primary objective of the pre-training stage in LLM training?",
+    "category": "Pre-training",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Train the model to follow user instructions and respond as a helpful assistant to queries",
+      "b": "Train the model to predict the next token on vast amounts of text and code data",
+      "c": "Train the model to classify text into predefined categories such as spam or sentiment",
+      "d": "Train the model to compress and store knowledge into the smallest parameter count"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 402,
+    "question_content": "What is the Chinchilla law's approximate optimal ratio between training tokens and model parameters?",
+    "category": "Scaling Laws",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Training tokens should be roughly 5 times the number of model parameters",
+      "b": "Training tokens should be roughly 20 times the number of model parameters",
+      "c": "Training tokens should be roughly equal to the number of model parameters",
+      "d": "Training tokens should be roughly 100 times the number of model parameters"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 403,
+    "question_content": "According to the Chinchilla scaling law, how would you characterize GPT-3 (175B parameters, 300B tokens)?",
+    "category": "Scaling Laws",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Optimally trained because the token-to-parameter ratio closely matches the ideal balance",
+      "b": "Overtrained because it consumed far more data tokens than its parameters warranted",
+      "c": "Undertrained because its training data was far too small relative to its parameter count",
+      "d": "Perfectly sized but poorly configured due to the wrong choice of optimizer settings"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 404,
+    "question_content": "What is the difference between FLOPs (lowercase s) and FLOPS (uppercase S)?",
+    "category": "Compute Notation",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "FLOPs measures total memory consumed during training; FLOPS measures total compute used",
+      "b": "FLOPs is a total count of floating point operations; FLOPS measures operations per second",
+      "c": "FLOPs is specific to training workloads only; FLOPS is specific to inference workloads",
+      "d": "FLOPs refers to GPU-based computation only; FLOPS refers to CPU-based computation only"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 405,
+    "question_content": "What is the approximate order of magnitude of FLOPs required to train a large language model?",
+    "category": "Compute Notation",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Around 10^15 FLOPs, roughly equivalent to a few days on a single modern GPU",
+      "b": "Around 10^20 FLOPs, roughly equivalent to a large distributed training cluster",
+      "c": "Around 10^25 FLOPs, requiring thousands of GPUs running for weeks or months",
+      "d": "Around 10^35 FLOPs, exceeding the compute available in any current data center"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 406,
+    "question_content": "What does the 'knowledge cutoff date' refer to in the context of LLM pre-training?",
+    "category": "Pre-training",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "The date after which the model architecture can no longer be modified or extended",
+      "b": "The date up to which training data was collected, limiting the model's knowledge",
+      "c": "The date when the model's weights are permanently frozen for production deployment",
+      "d": "The date beyond which the model's context window can no longer accept new tokens"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 407,
+    "question_content": "During LLM training, which of the following quantities must all be stored in GPU memory?",
+    "category": "Training Optimizations",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Model weights, the raw training data batches, and the tokenizer vocabulary lookup table",
+      "b": "Model weights, activations, gradients, and optimizer states like Adam's two moments",
+      "c": "Only the computed gradients, the loss scalar, and the final output logit distribution",
+      "d": "Only the layer activations, the attention masks, and the positional encoding matrices"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 408,
+    "question_content": "What is Data Parallelism (DP) in the context of distributed LLM training?",
+    "category": "Data Parallelism",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Splitting the model's layers across multiple GPUs so each handles a different subset",
+      "b": "Splitting the training batch across GPUs, each holding a full model copy for compute",
+      "c": "Reducing the numerical precision of data to fit larger batches on a single GPU device",
+      "d": "Compressing the full training dataset so that it fits entirely inside one GPU's memory"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 409,
+    "question_content": "What is the main drawback of basic Data Parallelism when scaling to many GPUs?",
+    "category": "Data Parallelism",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It requires completely rewriting the model architecture to support distributed gradients",
+      "b": "Each GPU must store a full model copy and inter-GPU communication costs grow a lot",
+      "c": "It forces all GPUs to use lower precision formats which degrades final model accuracy",
+      "d": "It only supports models with fewer than one billion parameters due to memory limits"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 410,
+    "question_content": "What does ZeRO (Zero Redundancy Optimizer) achieve in distributed training?",
+    "category": "Data Parallelism",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It eliminates the need for gradient computation by using evolutionary search instead",
+      "b": "It partitions optimizer states, gradients, and parameters across GPUs to cut redundancy",
+      "c": "It compresses all model weights to zero bits during idle periods between training steps",
+      "d": "It removes all communication overhead by training fully independent models per GPU node"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 411,
+    "question_content": "Which ZeRO stage partitions optimizer states, gradients, AND model parameters across GPUs?",
+    "category": "Data Parallelism",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "ZeRO-1, which partitions all three quantities to achieve maximum memory savings",
+      "b": "ZeRO-2, which extends optimizer sharding to include both gradients and parameters",
+      "c": "ZeRO-3, which fully eliminates redundancy by sharding all three across all devices",
+      "d": "ZeRO-0, which is the baseline configuration that partitions everything by default"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 412,
+    "question_content": "What does Pipeline Parallelism specifically partition across different GPUs?",
+    "category": "Model Parallelism",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Different attention heads so each GPU computes a subset of multi-head attention",
+      "b": "Different layers of the model so each GPU handles a sequential portion of it",
+      "c": "Different tokens in the sequence so each GPU processes a portion of the input",
+      "d": "Different training examples so each GPU independently trains on separate batches"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 413,
+    "question_content": "In a GPU, what are the two memory types relevant to Flash Attention and how do they compare?",
+    "category": "Flash Attention",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "System RAM which is large and fast, paired with CPU Cache which is small and slower",
+      "b": "HBM which is large but slower, paired with SRAM which is small but roughly 10x faster",
+      "c": "DRAM which is small and fast, paired with SSD storage which is large but very slow",
+      "d": "L1 Cache which is large and slow, paired with L2 Cache which is small and much faster"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 414,
+    "question_content": "What is the core bottleneck that Flash Attention addresses in standard attention computation?",
+    "category": "Flash Attention",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The softmax function is mathematically intractable for sequences longer than 512 tokens",
+      "b": "Excessive read and write operations to the slow HBM during attention score computation",
+      "c": "The query and key matrices exceed the maximum tensor dimensions allowed on modern GPUs",
+      "d": "The attention mechanism cannot be properly differentiated for gradient backpropagation"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 415,
+    "question_content": "What technique does Flash Attention use to minimize slow HBM read/write operations?",
+    "category": "Flash Attention",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Approximating attention scores using random projections to skip full matrix computation",
+      "b": "Tiling small matrix blocks into fast SRAM for full end-to-end computation per tile",
+      "c": "Skipping the softmax normalization entirely and using unnormalized raw attention weights",
+      "d": "Replacing all matrix multiplications with much cheaper element-wise addition operations"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 416,
+    "question_content": "Is Flash Attention an exact or approximate method for computing self-attention?",
+    "category": "Flash Attention",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Approximate because it trades some numerical accuracy in exchange for faster runtime",
+      "b": "Exact because it produces identical results to standard attention with smarter IO use",
+      "c": "Approximate during the forward pass but it switches to exact for the backward pass",
+      "d": "Exact only when sequence lengths stay below 1024 tokens and approximate beyond that"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 417,
+    "question_content": "What is the 'recomputation' trick introduced alongside Flash Attention's tiling strategy?",
+    "category": "Flash Attention",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Recomputing the loss function multiple times per training step to ensure convergence",
+      "b": "Discarding forward-pass activations and recomputing them fresh during backward pass",
+      "c": "Recomputing the model weights after each training batch to help prevent overfitting",
+      "d": "Running the full forward pass twice to cross-check outputs before any gradient update"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 418,
+    "question_content": "What is remarkable about Flash Attention's recomputation compared to typical recomputation strategies?",
+    "category": "Flash Attention",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It saves memory at the cost of substantially increasing overall training wall-clock time",
+      "b": "It saves both memory and runtime simultaneously unlike the usual memory-time tradeoff",
+      "c": "It only works on the first transformer layer and provides no benefit to deeper layers",
+      "d": "It requires doubling the GPU count to maintain the same effective training throughput"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 419,
+    "question_content": "In mixed precision training, which components use FP32 and which use FP16?",
+    "category": "Quantization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Everything uses FP16 uniformly across all computation stages to maximize throughput",
+      "b": "Master weights and updates stay in FP32; forward and backward passes compute in FP16",
+      "c": "Activations remain in FP32 for numerical stability; all model weights use FP16 only",
+      "d": "Gradients are computed in FP32 for maximum precision; everything else uses FP8 format"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 420,
+    "question_content": "Why is it important to keep master weights in FP32 during mixed precision training?",
+    "category": "Quantization",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Because current GPU hardware only supports storing weight tensors in FP32 data format",
+      "b": "To prevent accumulating quantization errors across many successive weight update steps",
+      "c": "Because the softmax normalization computation requires full FP32 precision to be stable",
+      "d": "Because the Adam optimizer's moment estimates are only mathematically defined for FP32"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 421,
+    "question_content": "What is the key idea behind transfer learning as it applies to LLM development?",
+    "category": "Pre-training",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Training entirely separate models from scratch for every individual downstream task needed",
+      "b": "Starting from a pre-trained language model and then tuning it for each specific task",
+      "c": "Transferring batches of training data between GPUs to speed up the training pipeline",
+      "d": "Copying one model's full architecture layout to initialize a completely new model type"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 422,
+    "question_content": "In supervised fine-tuning (SFT), how does the loss computation differ from pre-training?",
+    "category": "Supervised Fine-Tuning",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The loss is computed over every single token including both the input and the response",
+      "b": "The loss is computed only on the response tokens, skipping the input instruction part",
+      "c": "The loss function switches from cross-entropy to a contrastive learning-based objective",
+      "d": "There is no explicit loss in SFT; the model is updated via reinforcement learning only"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 423,
+    "question_content": "How does the dataset size for supervised fine-tuning compare to pre-training data?",
+    "category": "Supervised Fine-Tuning",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "SFT datasets are roughly the same size as pre-training data to maintain broad coverage",
+      "b": "SFT datasets are orders of magnitude smaller, prioritizing data quality over volume",
+      "c": "SFT datasets are actually larger because they must cover every possible user scenario",
+      "d": "SFT uses no external data at all and relies entirely on model-generated synthetic pairs"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 424,
+    "question_content": "What is 'instruction tuning' in the context of the LLM training pipeline?",
+    "category": "Supervised Fine-Tuning",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "A pre-training method that uses only instructional textbooks as the primary data source",
+      "b": "A subcategory of SFT that teaches the model to follow instructions and assist users",
+      "c": "A hardware optimization that tunes the GPU instruction set used during model training",
+      "d": "A quantization technique that reduces the number of instructions in the model's vocab"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 425,
+    "question_content": "In LoRA, how is the weight update during fine-tuning decomposed?",
+    "category": "LoRA",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The full weight matrix W is directly replaced by a single much smaller dense matrix",
+      "b": "W_new equals frozen W0 plus the product B times A, where both are low-rank matrices",
+      "c": "Each individual weight scalar is independently quantized and stored in a lookup table",
+      "d": "The weight matrix is split into equal-sized blocks assigned to separate GPU devices"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 426,
+    "question_content": "What is a typical value for the rank r in LoRA compared to the weight matrix dimension d?",
+    "category": "LoRA",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The rank r is typically set equal to d to preserve the full expressiveness of updates",
+      "b": "The rank r is typically around 4 to 16 while d can be in the hundreds or thousands",
+      "c": "The rank r is typically in the hundreds and only slightly smaller than dimension d",
+      "d": "The rank r is always fixed at exactly 1 to minimize the total number of parameters"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 427,
+    "question_content": "Which two empirical observations about LoRA training dynamics were highlighted in the lecture?",
+    "category": "LoRA",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "LoRA benefits from a much lower learning rate and works best with very large batch sizes",
+      "b": "LoRA needs about 10x higher learning rate than normal and performs worse with large batches",
+      "c": "LoRA requires the exact same learning rate as pre-training plus mandatory gradient clipping",
+      "d": "LoRA works best with an extremely tiny learning rate paired with very large batch sizes"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 428,
+    "question_content": "In QLoRA, what is the NF4 quantization format and what key assumption does it rely on?",
+    "category": "QLoRA",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "A 4-bit format using fixed-size uniform buckets that evenly divide the full weight range",
+      "b": "A 4-bit format assuming normally distributed weights and splitting into equal-count quantiles",
+      "c": "A 4-bit format that retains only the sign bit and exponent portion of each weight value",
+      "d": "A 4-bit format that randomly selects a subset of important weights to keep at full precision"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 429,
+    "question_content": "What is the complete LLM training pipeline and what do the post-pre-training stages collectively form?",
+    "category": "Training Pipeline",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Pre-training then quantization then deployment; the post-pre-training stages form compression",
+      "b": "Pre-training then SFT then preference tuning; SFT plus preference tuning form alignment",
+      "c": "Data collection then pre-training then evaluation; all three stages together form training",
+      "d": "Pre-training then LoRA adaptation then deployment; the post-pre-training stages form tuning"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 430,
+    "question_content": "According to recent findings discussed in the lecture, where does LoRA yield the most performance benefit?",
+    "category": "LoRA",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "On the embedding layers at the model input, right before the first transformer block",
+      "b": "On the feed-forward blocks, contrary to the original paper's focus on attention matrices",
+      "c": "On the output projection layer that maps the hidden states to the final token logits",
+      "d": "Exclusively on the query and key projections inside the multi-head attention mechanism"
+    },
+    "correct_response": "b"
+  }
+]

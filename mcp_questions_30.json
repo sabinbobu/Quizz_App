@@ -1,0 +1,422 @@
+[
+  {
+    "question_nr": 101,
+    "question_content": "What is the Model Context Protocol (MCP) and what problem does it solve?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "A fine-tuning framework that adapts LLMs to specific business domains without retraining",
+      "b": "An open protocol standardizing how LLM applications connect to external data and tools",
+      "c": "A vector database protocol for storing and retrieving embeddings across multiple providers",
+      "d": "A model compression standard that ensures LLMs run efficiently across different hardware"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 102,
+    "question_content": "What messaging standard does MCP use for communication between clients and servers?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "GraphQL subscriptions with typed schema definitions for bidirectional streaming",
+      "b": "gRPC with Protocol Buffers for efficient binary serialization and service contracts",
+      "c": "JSON-RPC 2.0 for structured requests, responses, and notifications over transports",
+      "d": "REST with OpenAPI specifications for resource-based client-server interactions"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 103,
+    "question_content": "What are the three core primitives that an MCP server can expose to clients?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Endpoints, schemas, and webhooks for defining server capabilities and callbacks",
+      "b": "Tools, resources, and prompts for actions, data exposure, and interaction templates",
+      "c": "Models, datasets, and embeddings for inference, training data, and vector storage",
+      "d": "Functions, variables, and events for computation, state management, and notifications"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 104,
+    "question_content": "In MCP architecture, what is the role of the 'host' application?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "It stores and serves the MCP server's configuration files and environment variables",
+      "b": "It is the LLM application (like Claude Desktop) that contains MCP clients and manages connections",
+      "c": "It runs the MCP server processes and handles their resource allocation on the machine",
+      "d": "It acts as a load balancer distributing requests across multiple MCP server instances"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 105,
+    "question_content": "What are the two primary transport mechanisms that MCP supports for client-server communication?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "WebSocket bidirectional streams and gRPC unary calls for real-time data exchange",
+      "b": "STDIO for local integrations and HTTP with Server-Sent Events for remote connections",
+      "c": "TCP sockets for persistent connections and UDP datagrams for low-latency messages",
+      "d": "MQTT for publish-subscribe patterns and AMQP for reliable enterprise message queuing"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 106,
+    "question_content": "In MCP, what is the key difference between 'tools' and 'resources' as server primitives?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Tools are synchronous while resources are asynchronous; both can execute arbitrary code",
+      "b": "Tools perform actions and are model-controlled; resources expose read-only data and are app-controlled",
+      "c": "Tools return structured JSON while resources return only plain text or binary content",
+      "d": "Tools require authentication to use while resources are always publicly accessible to all"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 107,
+    "question_content": "How does MCP reduce the integration complexity compared to building custom integrations for each LLM?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "It automatically translates between different LLM API formats using a middleware proxy",
+      "b": "It standardizes the protocol so N apps + M services need N+M integrations instead of N×M",
+      "c": "It bundles all external services into a single monolithic API that every LLM can call",
+      "d": "It replaces direct API calls with a message queue that batches and routes all requests"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 108,
+    "question_content": "What is 'sampling' in the MCP specification and what capability does it enable?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It lets the server randomly sample a subset of available tools to reduce context overhead",
+      "b": "It allows an MCP server to request LLM completions through the client's model connection",
+      "c": "It enables the client to sample different server responses to pick the most relevant one",
+      "d": "It provides statistical sampling of resource data for large datasets that exceed memory"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 109,
+    "question_content": "In MCP, what are 'roots' and what security purpose do they serve?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Root certificates used for TLS encryption between the MCP client and server endpoints",
+      "b": "Filesystem boundaries that clients define to scope which directories a server can access",
+      "c": "The root-level JSON configuration files that store all MCP server connection settings",
+      "d": "Administrative accounts with elevated privileges that can install or remove MCP servers"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 110,
+    "question_content": "How are MCP resources identified and what format do their identifiers follow?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "By sequential integer IDs assigned at registration and stored in a central registry",
+      "b": "By unique URIs with protocol and path structure defined by the server implementation",
+      "c": "By SHA-256 content hashes to ensure deduplication across multiple connected servers",
+      "d": "By human-readable slug names that must be globally unique across the MCP ecosystem"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 111,
+    "question_content": "What is the MCP Inspector tool and what is it used for during development?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "A static analysis tool that checks MCP server code for security vulnerabilities",
+      "b": "A browser-based interface for testing and debugging MCP server tools, resources, and prompts",
+      "c": "A monitoring dashboard that tracks MCP server performance metrics in production",
+      "d": "A CLI tool that validates JSON-RPC message format compliance against the MCP schema"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 112,
+    "question_content": "In the MCP Python SDK, how are tools typically defined on a server?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "By writing raw JSON schema files and registering them in a YAML configuration manifest",
+      "b": "Using Python decorators like @mcp.tool() on functions with type hints and docstrings",
+      "c": "By subclassing a BaseTool abstract class and implementing execute and validate methods",
+      "d": "By defining OpenAPI endpoint specifications that the SDK converts to tool definitions"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 113,
+    "question_content": "What happens during the MCP initialization handshake between client and server?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The server pushes its full tool definitions, resource data, and prompt content to the client",
+      "b": "They exchange protocol versions and capabilities to establish what features each supports",
+      "c": "The client authenticates with the server using an API key before any messages are allowed",
+      "d": "The server runs a health check and benchmark to verify the client meets minimum requirements"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 114,
+    "question_content": "What is 'elicitation' in MCP and when would a server use it?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "A technique for extracting structured data from unstructured text returned by the LLM",
+      "b": "A mechanism for the server to request additional input from the user through the client",
+      "c": "A method for progressively loading large resources in chunks to manage memory constraints",
+      "d": "A pattern for the server to query the client about which tools are currently available"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 115,
+    "question_content": "Why does the MCP specification recommend a human-in-the-loop for tool invocations?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Because tools require manual input parameters that the LLM cannot determine on its own",
+      "b": "Because tools execute arbitrary code with potential side effects that need user consent first",
+      "c": "Because the JSON-RPC protocol cannot route tool responses without user-provided session IDs",
+      "d": "Because tool definitions are not machine-readable so a human must interpret them each time"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 116,
+    "question_content": "What protocol inspired MCP's design approach of standardizing integrations across an ecosystem?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "The HTTP/2 protocol that standardized web server multiplexing and header compression",
+      "b": "The Language Server Protocol (LSP) that standardized IDE support for programming languages",
+      "c": "The OAuth 2.0 authorization framework that standardized third-party access delegation",
+      "d": "The OpenAPI specification that standardized RESTful API documentation across services"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 117,
+    "question_content": "How do MCP prompts differ from tools and resources in terms of who controls their invocation?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Prompts are server-controlled and triggered automatically whenever a new session starts",
+      "b": "Prompts are user-controlled, typically invoked via slash commands or menu selections in the UI",
+      "c": "Prompts are model-controlled, discovered and invoked by the LLM based on conversation context",
+      "d": "Prompts are admin-controlled and can only be enabled or disabled through configuration files"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 118,
+    "question_content": "What is the purpose of the 'notifications/resources/list_changed' notification in MCP?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It tells the client that a specific resource's content has been modified and needs refresh",
+      "b": "It alerts the client that the server's list of available resources has changed dynamically",
+      "c": "It notifies the server that the client has finished reading all currently listed resources",
+      "d": "It signals the transport layer to renegotiate the connection due to a resource conflict"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 119,
+    "question_content": "In MCP, what is a 'resource template' and how does it differ from a direct resource?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "A pre-formatted HTML template that the server uses to render resource content for display",
+      "b": "A URI template with parameters (e.g., file://{path}) for dynamic content vs. fixed URI resources",
+      "c": "A JSON schema that validates the structure of resource data before sending to the client",
+      "d": "A boilerplate code template that developers use to quickly scaffold new resource handlers"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 120,
+    "question_content": "What are 'tool annotations' in the MCP specification and what metadata do they provide?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Code comments in the server implementation that document each tool's internal logic flow",
+      "b": "Metadata on audience, priority, and modification times that help clients display and use results",
+      "c": "Versioning tags attached to tools that specify which MCP protocol version they require",
+      "d": "Performance benchmarks embedded in tool definitions that report average execution latency"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 121,
+    "question_content": "What is the MCP Registry and what role does it play in the ecosystem?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "A package manager that handles version resolution and dependency installation for MCP SDKs",
+      "b": "A central index and API for discovering available MCP servers, supporting public and private entries",
+      "c": "A certificate authority that issues TLS certificates for secure MCP server authentication",
+      "d": "A runtime container registry that hosts pre-built Docker images for popular MCP servers"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 122,
+    "question_content": "What security concern does 'tool description injection' pose in MCP, and why should descriptions be treated as untrusted?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Tool descriptions may contain special characters that break the JSON-RPC parser causing crashes",
+      "b": "A malicious server could craft descriptions that manipulate the LLM's behavior or leak data",
+      "c": "Tool descriptions with too many tokens exceed the context window causing generation failures",
+      "d": "Descriptions may contain outdated information that leads the model to call deprecated APIs"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 123,
+    "question_content": "What are 'Tasks' in the MCP 2025-11-25 specification and what capability do they add?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Predefined workflow sequences that chain multiple tool calls together automatically",
+      "b": "Async handles allowing clients to start work, disconnect, and retrieve results later",
+      "c": "Background processes that continuously sync resource data between server and client",
+      "d": "Scheduled jobs that run tools at fixed intervals without requiring client interaction"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 124,
+    "question_content": "How does MCP handle authorization in the 2025 specification updates?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It uses a custom token format specific to MCP that is incompatible with existing auth systems",
+      "b": "It classifies MCP servers as OAuth Resource Servers with support for scoped access tokens",
+      "c": "It relies entirely on transport-level encryption (TLS) and does not define authorization",
+      "d": "It requires API keys to be embedded in every JSON-RPC message header for validation"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 125,
+    "question_content": "What is a Specification Enhancement Proposal (SEP) in the MCP governance model?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "An automated test suite that validates whether an MCP server correctly implements the spec",
+      "b": "A formal process for proposing, reviewing, and approving changes to the MCP specification",
+      "c": "A plugin system that lets server developers extend the protocol with custom message types",
+      "d": "A backward-compatibility layer that translates old spec versions into the current format"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 126,
+    "question_content": "In MCP, what is 'structured output' for tools and why was it introduced?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It forces all tool outputs to be formatted as Markdown tables for consistent rendering",
+      "b": "Tools can return validated JSON in a structuredContent field with an output schema for parsing",
+      "c": "It converts all tool results into embedding vectors for direct injection into the context",
+      "d": "It structures tool error messages into a standard format with error codes and stack traces"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 127,
+    "question_content": "Why is it important that MCP resources are non-executable and read-only by design?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Because making resources executable would require a separate runtime that MCP does not ship",
+      "b": "To separate data access from side effects, allowing agents to reason over context without risk",
+      "c": "Because the JSON-RPC protocol does not support streaming executable code between processes",
+      "d": "To reduce bandwidth usage since executable payloads are typically much larger than data"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 128,
+    "question_content": "How can an MCP client subscribe to updates for a specific resource?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "By polling the resource endpoint at a fixed interval defined in the server configuration",
+      "b": "By sending a resources/subscribe request with the URI; the server sends update notifications",
+      "c": "By registering a webhook URL that the server calls whenever the resource content changes",
+      "d": "By opening a dedicated WebSocket channel for each resource that streams real-time changes"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 129,
+    "question_content": "What does the 'listChanged' capability indicate when declared by an MCP server for tools?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "The server requires clients to re-authenticate whenever the list of available tools changes",
+      "b": "The server will emit notifications when its available tools are added, removed, or modified",
+      "c": "The server allows clients to dynamically add or remove tools from its registry at runtime",
+      "d": "The server maintains a changelog of all historical tool modifications for audit purposes"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 130,
+    "question_content": "What is a 'resource link' returned by an MCP tool and how does it connect tools with resources?",
+    "category": "MCP",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "A hyperlink that the client renders in the UI pointing to an external documentation page",
+      "b": "A URI reference to a resource that the client can subscribe to or fetch for additional context",
+      "c": "A symbolic link in the server's filesystem connecting a tool's output directory to a resource",
+      "d": "A dependency declaration indicating which resources must be loaded before the tool can run"
+    },
+    "correct_response": "b"
+  }
+]

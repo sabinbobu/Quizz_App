@@ -1,0 +1,1402 @@
+[
+  {
+    "question_nr": 1,
+    "question_content": "In a Transformer model, what is the primary purpose of the self-attention mechanism?",
+    "category": "Transformer Architecture",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To reduce input embedding dimensionality before the feed-forward layers process them",
+      "b": "To let each token weigh and attend to every other token for contextual relationships",
+      "c": "To normalize gradient flow across deep layers and prevent vanishing gradient issues",
+      "d": "To convert discrete token IDs into continuous vector representations for the model"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 2,
+    "question_content": "Why is the dot-product in scaled dot-product attention divided by \u221ad_k?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "To guarantee that the attention weights sum to exactly 1.0 after softmax normalization",
+      "b": "To prevent large dot products from pushing softmax into regions with tiny gradients",
+      "c": "To normalize the output vectors so they match the scale of the residual connections",
+      "d": "To compensate for the reduced variance that results from splitting across attention heads"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 3,
+    "question_content": "What is the role of positional encoding in Transformer architectures?",
+    "category": "Transformer Architecture",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "It encodes the semantic meaning of each token relative to its nearest neighbor tokens",
+      "b": "It provides sequence order information since self-attention is permutation-invariant",
+      "c": "It projects tokens into a higher-dimensional space to increase overall model capacity",
+      "d": "It masks future tokens during autoregressive generation to prevent information leakage"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 4,
+    "question_content": "In a RAG pipeline, what is the primary benefit of retrieving external documents before generation?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "It completely eliminates the need for the LLM to retain any pre-trained knowledge",
+      "b": "It grounds responses in specific, current, or domain-specific data to reduce hallucination",
+      "c": "It allows the model to fine-tune its internal weights in real-time on retrieved content",
+      "d": "It compresses the input context window so the model can handle much longer sequences"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 5,
+    "question_content": "Which tokenization method builds vocabulary by iteratively merging the most frequent adjacent symbol pairs?",
+    "category": "Tokenization",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "WordPiece with maximum likelihood-based merge selection during training",
+      "b": "Byte Pair Encoding (BPE) with frequency-based iterative pair merging",
+      "c": "Unigram Language Model with probabilistic subword vocabulary pruning",
+      "d": "SentencePiece with character-level fallback and language-agnostic splits"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 6,
+    "question_content": "What is the key difference between WordPiece and BPE tokenization?",
+    "category": "Tokenization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "WordPiece uses a fixed vocabulary while BPE dynamically generates tokens at inference time",
+      "b": "WordPiece selects merges by maximizing corpus likelihood instead of using raw frequency counts",
+      "c": "BPE operates on raw bytes while WordPiece operates exclusively on Unicode character sequences",
+      "d": "WordPiece always produces shorter token sequences than BPE does for the same input text"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 7,
+    "question_content": "In a vector database for RAG, what does approximate nearest neighbor (ANN) search trade off?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It trades storage space for speed by duplicating vectors across multiple index partitions",
+      "b": "It trades exact correctness of results for significantly faster query response times overall",
+      "c": "It trades embedding dimensionality for speed by automatically reducing stored vector sizes",
+      "d": "It trades write throughput for read throughput by locking the index during query execution"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 8,
+    "question_content": "What is the purpose of the feed-forward network (FFN) after the attention sublayer in each Transformer block?",
+    "category": "Transformer Architecture",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It recomputes attention scores with non-linear transformations to improve gradient flow paths",
+      "b": "It applies a position-wise non-linear transformation to each token independently for capacity",
+      "c": "It merges the outputs of all attention heads into a unified single representation vector",
+      "d": "It projects hidden states back into vocabulary space for next-token probability prediction"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 9,
+    "question_content": "In prompt engineering, what is 'chain-of-thought' prompting?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Providing multiple unrelated examples so the model learns diverse output response patterns",
+      "b": "Demonstrating step-by-step reasoning so the model generates intermediate steps before answering",
+      "c": "Chaining multiple API calls where each call's output becomes the next call's system prompt",
+      "d": "Using a sequence of increasingly specific system prompts to narrow model behavior gradually"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 10,
+    "question_content": "What is the main difference between zero-shot and few-shot prompting?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Zero-shot provides no examples in the prompt; few-shot includes input-output demonstrations",
+      "b": "Zero-shot works only on classification tasks while few-shot supports generative tasks too",
+      "c": "Zero-shot requires a fine-tuned model while few-shot works with any pre-trained base model",
+      "d": "Zero-shot processes the prompt in a single pass; few-shot uses multiple inference passes"
+    },
+    "correct_response": "a"
+  },
+  {
+    "question_nr": 11,
+    "question_content": "When calling an LLM API, what does the 'temperature' parameter control during text generation?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "The maximum number of tokens the model is allowed to generate in one API response",
+      "b": "The randomness of output \u2014 lower values are more deterministic, higher values more diverse",
+      "c": "The number of candidate responses generated internally before the best one is selected",
+      "d": "The size of the context window that the model makes available for the current request"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 12,
+    "question_content": "What does cosine similarity measure between two embedding vectors?",
+    "category": "Embeddings",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "The Euclidean distance between two vectors in the high-dimensional embedding space",
+      "b": "The cosine of the angle between vectors, indicating directional similarity not magnitude",
+      "c": "The dot product of the vectors normalized by the sum of all their component values",
+      "d": "The probability that both vectors were generated from the same underlying token input"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 13,
+    "question_content": "What problem does RLHF (Reinforcement Learning from Human Feedback) primarily solve in LLM training?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Reducing computational cost of pre-training by using human feedback to filter training data",
+      "b": "Aligning model outputs with human preferences beyond what supervised fine-tuning achieves",
+      "c": "Enabling the model to learn entirely new languages without any additional pre-training data",
+      "d": "Improving the tokenizer's vocabulary strategy based on observed human reading patterns"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 14,
+    "question_content": "What is the typical RLHF pipeline order after pre-training a base LLM?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Train reward model \u2192 collect preference data \u2192 run PPO optimization \u2192 supervised fine-tuning",
+      "b": "Supervised fine-tuning \u2192 collect preferences \u2192 train reward model \u2192 optimize policy with PPO",
+      "c": "Collect preference data \u2192 supervised fine-tuning \u2192 run PPO \u2192 then train a reward model",
+      "d": "Run PPO on base model \u2192 supervised fine-tuning \u2192 train reward model \u2192 collect preferences"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 15,
+    "question_content": "What is LoRA (Low-Rank Adaptation) and why is it useful for fine-tuning large language models?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It freezes all weights and trains only the embedding layer to reduce memory by pruning vocabulary",
+      "b": "It injects small trainable low-rank matrices into weight layers, requiring far fewer parameters",
+      "c": "It reduces model precision to 4-bit during training so fine-tuning runs on consumer-grade GPUs",
+      "d": "It replaces the attention mechanism with a linear approximation that trains much more quickly"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 16,
+    "question_content": "In a RAG system, what is 'chunking' and why does chunk size matter?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Batching API calls to avoid rate limits where chunk size sets the maximum batch dimension",
+      "b": "Splitting documents into segments for embedding; too large loses precision, too small loses context",
+      "c": "Reserving sections of the LLM context window for different data sources during generation",
+      "d": "Compressing documents using lossy encoding before storing their vectors in the database"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 17,
+    "question_content": "What is the key advantage of multi-head attention over single-head attention?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Multi-head attention uses fewer total parameters compared to a single large attention head",
+      "b": "It lets the model attend to information from different representation subspaces simultaneously",
+      "c": "It enables the model to process variable-length sequences without any padding tokens needed",
+      "d": "It removes the need for residual connections by distributing information across the heads"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 18,
+    "question_content": "When evaluating a RAG system, what does the 'faithfulness' metric typically measure?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Whether the retrieved documents are topically relevant to the user's original search query",
+      "b": "Whether the generated answer is factually supported by retrieved context, not hallucinated",
+      "c": "Whether the model's response matches a human-written ground truth answer word for word",
+      "d": "Whether the embedding model correctly encoded the query into the proper vector space"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 19,
+    "question_content": "What is the purpose of a system prompt when calling an LLM API like Anthropic's Messages API?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To authenticate the API request and specify which model version should handle it",
+      "b": "To set persistent behavioral instructions and constraints that guide all responses",
+      "c": "To pre-load the model's weights with domain-specific knowledge before inference begins",
+      "d": "To define the maximum token budget and temperature setting for the entire session"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 20,
+    "question_content": "In the context of LLM APIs, what is 'tool use' or 'function calling'?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "A method for the LLM to execute arbitrary Python code inside a sandboxed inference environment",
+      "b": "The model outputs structured JSON requesting a function call; the app executes and returns results",
+      "c": "A technique for fine-tuning the model on API documentation to generate correct HTTP requests",
+      "d": "A way to chain multiple LLM calls together in a predefined orchestration workflow pipeline"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 21,
+    "question_content": "What is KV-cache in autoregressive LLM inference, and why is it important?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It caches final logits for previously seen prompts to completely skip redundant inference",
+      "b": "It stores key/value tensors from prior positions to avoid recomputation at each decode step",
+      "c": "It compresses model weights into key-value pairs for faster GPU memory access patterns",
+      "d": "It stores vocabulary embeddings in a hash table for O(1) token lookup during decoding"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 22,
+    "question_content": "What is model quantization and what trade-off does it involve?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Converting a dense model into a sparse mixture-of-experts, trading simplicity for efficiency",
+      "b": "Reducing weight precision (e.g., FP16 to INT4), trading some accuracy for less memory/faster speed",
+      "c": "Removing entire layers from the model to reduce depth, trading capacity for lower latency",
+      "d": "Splitting a model across multiple GPUs, trading single-device simplicity for scalability"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 23,
+    "question_content": "In MLOps, what is the purpose of a model registry?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To store raw training data and track its lineage across all preprocessing pipeline steps",
+      "b": "To catalog, version, and manage trained model artifacts for reproducible deployments",
+      "c": "To monitor inference latency in production and trigger alerts when performance degrades",
+      "d": "To manage API keys, rate limits, and access control for model serving endpoints"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 24,
+    "question_content": "What is the difference between online and batch inference in ML deployment?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Online inference always uses GPU hardware while batch inference runs exclusively on CPUs",
+      "b": "Online handles real-time individual requests; batch processes large volumes asynchronously",
+      "c": "Online inference requires a REST API while batch inference only works with message queues",
+      "d": "Online uses the latest model version; batch always uses a frozen older model checkpoint"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 25,
+    "question_content": "When building a data ingestion pipeline for an LLM application, why is deduplication important?",
+    "category": "Data Pipelines",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "It reduces the total vocabulary size that the tokenizer needs during training and inference",
+      "b": "It prevents bias toward overrepresented content and cuts unnecessary storage and compute costs",
+      "c": "It ensures the model handles multilingual inputs by removing conflicting translated content",
+      "d": "It is only necessary for structured data like CSVs and has no impact on unstructured text"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 26,
+    "question_content": "In a Transformer decoder, what is the purpose of causal (masked) self-attention?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "To allow the decoder to attend to encoder hidden states for cross-attention alignment tasks",
+      "b": "To prevent each position from attending to future tokens during autoregressive generation",
+      "c": "To randomly mask tokens for self-supervised learning like BERT's masked language modeling",
+      "d": "To reduce attention's quadratic cost to linear complexity by masking out distant token pairs"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 27,
+    "question_content": "What distinguishes dense retrieval from sparse retrieval (e.g., BM25) in a RAG pipeline?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Dense uses neural embeddings for semantic similarity; sparse relies on statistical term matching",
+      "b": "Dense retrieval only handles structured data while sparse retrieval works on any text format",
+      "c": "Sparse retrieval requires a GPU for indexing while dense retrieval runs entirely on CPU cores",
+      "d": "Dense retrieval always outperforms sparse retrieval regardless of the domain or dataset size"
+    },
+    "correct_response": "a"
+  },
+  {
+    "question_nr": 28,
+    "question_content": "What is 'hybrid search' in the context of RAG systems?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Using two different LLMs in sequence to first generate and then verify the response quality",
+      "b": "Combining dense vector search with sparse keyword search and merging their ranked results",
+      "c": "Running the retrieval step on both CPU and GPU simultaneously for faster total query time",
+      "d": "Searching across both SQL databases and unstructured documents using federated query joins"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 29,
+    "question_content": "What is the BLEU score primarily used to evaluate in NLP?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "The factual accuracy of generated text when checked against a structured knowledge base",
+      "b": "The n-gram overlap between generated text and reference translations for quality scoring",
+      "c": "The perplexity of a language model when measured on a held-out evaluation test dataset",
+      "d": "The semantic similarity between two text passages computed using embedding vector distance"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 30,
+    "question_content": "What does perplexity measure for a language model, and what does a lower value indicate?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Output diversity \u2014 lower perplexity means the model generates more varied creative responses",
+      "b": "Predictive quality \u2014 lower means the model assigns higher probability to actual next tokens",
+      "c": "Inference speed \u2014 lower perplexity indicates the model generates tokens more quickly overall",
+      "d": "Vocabulary coverage \u2014 lower means the model effectively handles a more focused token set"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 31,
+    "question_content": "In production RAG, the LLM gives plausible but wrong answers despite correct context being retrieved. What is the most likely cause?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "The embedding model has too few dimensions to capture nuanced document-level semantics",
+      "b": "The model suffers from 'lost in the middle' \u2014 failing to attend to mid-context information",
+      "c": "The vector database is configured with L2 distance instead of cosine similarity for search",
+      "d": "The chunk size is too small, so each retrieved passage lacks sufficient surrounding context"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 32,
+    "question_content": "What is Direct Preference Optimization (DPO) and how does it differ from standard RLHF?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "DPO uses a larger reward model trained on more data to achieve better alignment outcomes",
+      "b": "DPO eliminates the reward model and PPO, directly optimizing on preference pairs instead",
+      "c": "DPO trains only on positive examples and discards all rejected responses from the dataset",
+      "d": "DPO replaces the language model head with a regression head predicting preference scores"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 33,
+    "question_content": "What is the 'curse of dimensionality' as it relates to vector search in embedding spaces?",
+    "category": "Embeddings",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Higher-dimensional embeddings always improve retrieval but need exponentially more storage",
+      "b": "As dimensionality grows, distance between nearest and farthest points converges, reducing discrimination",
+      "c": "Embedding models cannot train on vocabularies exceeding 100K tokens without numerical overflow",
+      "d": "Training time grows exponentially as embedding dimension increases beyond a critical threshold"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 34,
+    "question_content": "In a CI/CD pipeline for ML, what is 'shadow deployment' (dark launching)?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Deploying the model to a staging environment accessible only to the internal development team",
+      "b": "Routing live traffic to a new model in parallel without serving its outputs, for comparison",
+      "c": "Encrypting model artifacts during deployment to prevent any unauthorized access or copying",
+      "d": "Gradually increasing the model's context window in production to stress-test memory limits"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 35,
+    "question_content": "What is 'prompt injection' and why is it a security concern for LLM applications?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "When a user provides extremely long inputs that exceed the context window, causing denial of service",
+      "b": "When malicious input manipulates the model into ignoring instructions or leaking sensitive data",
+      "c": "When the model hallucinates instructions that were never present in the original prompt at all",
+      "d": "When multiple queries are injected into a single API call to bypass server-side rate limiting"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 36,
+    "question_content": "When using the Anthropic API's tool use feature, what happens when the model decides to call a tool?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The API automatically executes the tool and returns the final combined result to the user",
+      "b": "The model returns a tool_use stop reason with structured JSON; the app executes and responds",
+      "c": "The model pauses generation and waits for the server to push tool results via a webhook",
+      "d": "The model generates executable Python code that the API's internal sandbox runs directly"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 37,
+    "question_content": "What is the purpose of Rotary Position Embeddings (RoPE) used in models like LLaMA?",
+    "category": "Transformer Architecture",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "To replace the feed-forward network with rotation-based transforms that use fewer parameters",
+      "b": "To encode relative position by rotating query/key vectors, enabling better length generalization",
+      "c": "To normalize attention weights using circular functions instead of softmax for stability",
+      "d": "To reduce memory footprint of positional encodings by sharing a single set across all layers"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 38,
+    "question_content": "What is 'speculative decoding' in LLM inference optimization?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Generating multiple continuations and using a reward model to select the best one overall",
+      "b": "A small draft model proposes tokens that the large model verifies in parallel to cut latency",
+      "c": "Predicting which layers can be skipped for a given input to dynamically reduce computation",
+      "d": "Pre-computing the most likely next tokens from frequency stats and caching them in advance"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 39,
+    "question_content": "In MLOps, what does 'data drift' refer to and why does it matter for deployed LLM apps?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Model weights gradually changing during inference due to accumulated numerical precision errors",
+      "b": "Production data distribution shifting over time vs. training data, potentially degrading quality",
+      "c": "Training data being accidentally deleted or corrupted in the underlying storage system layer",
+      "d": "The model starting to generate responses in a different language than what was originally intended"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 40,
+    "question_content": "What is the Mixture of Experts (MoE) architecture and what problem does it address?",
+    "category": "Transformer Architecture",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It trains multiple separate models and averages their outputs at inference to reduce variance",
+      "b": "A gating network routes each token to a subset of expert FFNs, enabling huge models with sparse activation",
+      "c": "It replaces self-attention with specialized attention patterns optimized for different sequence lengths",
+      "d": "It partitions training data among expert models and merges their final weights after training"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 41,
+    "question_content": "What is the HNSW algorithm used for in vector databases?",
+    "category": "Embeddings",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Dimensionality reduction of embedding vectors before they are stored in the database index",
+      "b": "Building a multi-layered graph structure for efficient approximate nearest neighbor retrieval",
+      "c": "Clustering embeddings into hierarchical groups for faceted search and category filtering",
+      "d": "Compressing stored vectors using hierarchical quantization to reduce total disk usage"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 42,
+    "question_content": "In RAG pipeline design, what is 're-ranking' and where does it fit in the retrieval process?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "The first step that orders documents by timestamp before they enter the vector database index",
+      "b": "A cross-encoder re-scores initial retrieval candidates for relevance before passing to the LLM",
+      "c": "The LLM regenerates the query multiple times and picks the best retrieval result from them",
+      "d": "Adjusting the embedding vectors of retrieved documents to move them closer to the query vector"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 43,
+    "question_content": "What is 'context window stuffing' as an anti-pattern in RAG applications?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Using a context window that is too small, forcing generation without sufficient information",
+      "b": "Retrieving too many chunks, diluting relevance and degrading quality through attention dispersion",
+      "c": "Repeatedly sending identical context across multi-turn conversations, wasting token budget",
+      "d": "Manually crafting context documents specifically designed to bias the model toward one answer"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 44,
+    "question_content": "In the RLHF pipeline, what does the reward model learn to predict?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "The next token probability distribution for a given input sequence during autoregressive decoding",
+      "b": "A scalar preference score for responses, trained on pairwise human comparisons of outputs",
+      "c": "The factual correctness of each individual claim present in the model's generated output text",
+      "d": "The optimal temperature and top-p sampling settings for generating well-aligned responses"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 45,
+    "question_content": "What is top-p (nucleus) sampling and how does it differ from top-k sampling?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Top-p picks from the smallest set whose cumulative probability exceeds p; top-k uses a fixed count",
+      "b": "Top-p samples uniformly from the top p percent of vocabulary; top-k uses weighted distribution",
+      "c": "Top-p is applied before the temperature scaling step while top-k is always applied after it",
+      "d": "Top-p only works with beam search decoding while top-k only works with greedy decoding"
+    },
+    "correct_response": "a"
+  },
+  {
+    "question_nr": 46,
+    "question_content": "What is 'embedding collapse' and how can it degrade a RAG system's performance?",
+    "category": "Embeddings",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "When the embedding model produces identical vectors for all inputs regardless of their content",
+      "b": "When embeddings occupy only a small subspace, reducing ability to distinguish different documents",
+      "c": "When the embedding dimension exceeds document count, causing numerical underflow in distance",
+      "d": "When the embedding model's weights get corrupted during quantization producing random vectors"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 47,
+    "question_content": "What is a 'guardrail' in the context of deploying LLM applications in production?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "A GPU memory management technique that prevents out-of-memory errors during model inference",
+      "b": "A validation layer checking inputs/outputs against safety, format, and topic boundary rules",
+      "c": "A load balancing strategy that routes requests to different model versions based on traffic",
+      "d": "An API rate limiter that restricts the number of tokens a single user consumes per minute"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 48,
+    "question_content": "What is Flash Attention and what computational bottleneck does it address?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It replaces softmax with a linear approximation to reduce quadratic complexity of attention",
+      "b": "It minimizes GPU memory reads/writes between HBM and SRAM, making attention IO-efficient",
+      "c": "It uses sparse attention patterns to skip computations for tokens unlikely to be relevant",
+      "d": "It pre-computes attention scores at model load time so inference skips that step entirely"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 49,
+    "question_content": "What does 'LLM-as-a-judge' mean in evaluation, and what is its main limitation?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Using an LLM to select optimal hyperparameters for training another model; limited by compute",
+      "b": "Using a capable LLM to score outputs; limited by biases like verbosity and position preference",
+      "c": "Using an LLM to judge which training samples are most valuable; limited by context window size",
+      "d": "Using multiple LLMs to vote on response correctness; limited by requiring unanimous agreement"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 50,
+    "question_content": "In a production data pipeline, what is the purpose of a data validation step before embedding and indexing?",
+    "category": "Data Pipelines",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "To convert all data into a single JSON format before the LLM is able to process it at all",
+      "b": "To verify quality, format, and completeness, preventing garbage-in-garbage-out downstream",
+      "c": "To encrypt all sensitive data so the embedding model cannot memorize any PII information",
+      "d": "To split data across multiple servers for parallel processing during the embedding stage"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 51,
+    "question_content": "What is the purpose of Layer Normalization in a Transformer block?",
+    "category": "Transformer Architecture",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To reduce the number of parameters in each layer by compressing weight matrices",
+      "b": "To stabilize training by normalizing activations across the feature dimension per token",
+      "c": "To apply dropout regularization across layer outputs to prevent model overfitting",
+      "d": "To convert continuous hidden states back into discrete token probabilities for output"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 52,
+    "question_content": "What happens during the 'prefill' phase of LLM inference before token generation begins?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The model downloads and loads the latest checkpoint weights from the model registry",
+      "b": "The entire input prompt is processed in parallel to build the initial KV-cache for decoding",
+      "c": "The tokenizer analyzes the prompt to select the optimal vocabulary for this specific query",
+      "d": "The system allocates GPU memory and pre-warms the model by running a dummy forward pass"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 53,
+    "question_content": "What is the key difference between an encoder-only and a decoder-only Transformer architecture?",
+    "category": "Transformer Architecture",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Encoder-only models are always larger; decoder-only models are smaller and faster to train",
+      "b": "Encoder-only uses bidirectional attention; decoder-only uses causal attention for generation",
+      "c": "Encoder-only models cannot process text; they are designed exclusively for image data input",
+      "d": "Decoder-only needs supervised labels for every token; encoder-only models train differently"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 54,
+    "question_content": "In prompt engineering, what is the purpose of adding output format instructions (e.g., 'respond in JSON')?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To make the model run faster by reducing the number of tokens it needs to generate",
+      "b": "To constrain the model's output to a predictable structure for reliable downstream parsing",
+      "c": "To automatically validate the factual accuracy of every claim in the model's response",
+      "d": "To force the model to use a specific tokenizer that is optimized for structured output"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 55,
+    "question_content": "What is 'retrieval recall' in the context of evaluating a RAG system's retriever component?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The percentage of generated answers that exactly match the retrieved document text content",
+      "b": "The fraction of relevant documents that appear in the retrieved set out of all relevant ones",
+      "c": "The average position of the first relevant document in the ranked retrieval result list",
+      "d": "The total number of documents retrieved divided by the total documents in the database"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 56,
+    "question_content": "What is 'cross-attention' and in which Transformer variant is it commonly used?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Attention between adjacent layers within the same model to create skip-style connections",
+      "b": "Attention where queries come from the decoder and keys/values come from the encoder output",
+      "c": "Attention that operates across the batch dimension to share information between samples",
+      "d": "Attention applied to the embedding layer to weight which tokens enter the first block"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 57,
+    "question_content": "What is the SentencePiece tokenizer and what advantage does it have over traditional tokenizers?",
+    "category": "Tokenization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It always produces the shortest possible token sequence for any input, minimizing API costs",
+      "b": "It operates on raw text without requiring pre-tokenization, making it language-agnostic",
+      "c": "It exclusively handles sentence-level segmentation and cannot tokenize sub-word units",
+      "d": "It uses a neural network to decide token boundaries instead of any statistical methods"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 58,
+    "question_content": "What is 'semantic chunking' and how does it differ from fixed-size chunking in RAG?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Semantic chunking uses GPT-4 to summarize each chunk; fixed-size stores them raw as-is",
+      "b": "Semantic chunking splits on topic boundaries to preserve meaning; fixed-size splits by character count",
+      "c": "Semantic chunking only works on structured data; fixed-size chunking works on unstructured text",
+      "d": "Semantic chunking produces equal-sized chunks; fixed-size chunking produces variable-sized chunks"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 59,
+    "question_content": "In LLM fine-tuning, what is 'catastrophic forgetting'?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "When the model's tokenizer loses the ability to handle rare words after the fine-tuning process",
+      "b": "When fine-tuning on new data causes the model to lose previously learned general capabilities",
+      "c": "When the learning rate is set too low and the model fails to learn the new task at all",
+      "d": "When the model overfits so severely that it memorizes the entire fine-tuning dataset verbatim"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 60,
+    "question_content": "What is a 'canary deployment' strategy for ML models in production?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Deploying the model only to internal users who act as testers before any public release",
+      "b": "Routing a small percentage of live traffic to the new model while monitoring for regressions",
+      "c": "Running automated test suites against the model before it is promoted to the production tier",
+      "d": "Deploying two identical copies of the model for redundancy in case one instance fails"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 61,
+    "question_content": "What is the purpose of the softmax function in the attention mechanism?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To add non-linearity between the query and key projections before computing dot products",
+      "b": "To convert raw attention scores into a probability distribution that sums to one over keys",
+      "c": "To clip extreme values in the attention matrix and prevent numerical overflow errors",
+      "d": "To project the attention output back into the original input dimension of the sequence"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 62,
+    "question_content": "What does 'grounding' mean in the context of LLM applications?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Connecting the LLM to a physical device like a robot so it can interact with the real world",
+      "b": "Anchoring the model's responses to verified external data sources to reduce hallucination risk",
+      "c": "Reducing the model's temperature to zero so that it always produces deterministic output text",
+      "d": "Training the model on a specific domain dataset so it only answers questions about that topic"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 63,
+    "question_content": "What is the difference between symmetric and asymmetric embedding models for retrieval?",
+    "category": "Embeddings",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Symmetric models produce fixed-size vectors; asymmetric models produce variable-size vectors",
+      "b": "Symmetric models embed queries and docs identically; asymmetric models use different encoders for each",
+      "c": "Symmetric models only work with English text; asymmetric models support multilingual queries",
+      "d": "Symmetric models require fine-tuning; asymmetric models always work well out of the box"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 64,
+    "question_content": "What is 'beam search' in the context of LLM text generation?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "A training method that distributes gradients across multiple GPUs for faster learning",
+      "b": "A decoding method tracking multiple candidate sequences to find high-probability outputs",
+      "c": "A prompting technique sending the same query multiple times then averaging all results",
+      "d": "A pruning algorithm removing low-importance attention heads to speed up model inference"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 65,
+    "question_content": "What is the primary purpose of an embedding model in a RAG pipeline?",
+    "category": "Embeddings",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To generate the final answer by synthesizing information from multiple retrieved documents",
+      "b": "To convert text into dense vector representations so semantic similarity search is possible",
+      "c": "To split source documents into appropriately sized chunks before they enter the database",
+      "d": "To filter out irrelevant documents using keyword matching before the vector search step"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 66,
+    "question_content": "What is 'Grouped Query Attention' (GQA) and why was it introduced in models like LLaMA 2?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It groups tokens by semantic similarity before applying attention to reduce sequence length",
+      "b": "It shares key/value heads across groups of query heads, reducing KV-cache memory while keeping quality",
+      "c": "It applies attention only within local groups of adjacent tokens to achieve linear complexity",
+      "d": "It groups attention heads by layer and ties their weights together to reduce total parameters"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 67,
+    "question_content": "What is the ROUGE metric primarily used to evaluate?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "The inference latency of a model measured across a standardized set of benchmark prompts",
+      "b": "The overlap between generated and reference summaries using recall-oriented n-gram matching",
+      "c": "The diversity of vocabulary used in the model's output compared to its training corpus",
+      "d": "The factual consistency of generated claims against a structured knowledge graph database"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 68,
+    "question_content": "What is 'prompt chaining' and when is it useful in LLM application design?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Sending the same prompt to multiple models simultaneously and merging their output results",
+      "b": "Breaking a complex task into sequential LLM calls where each output feeds the next as input",
+      "c": "Appending every previous conversation turn to the prompt to maintain unlimited context memory",
+      "d": "Using the same system prompt template across all API calls to ensure consistent model behavior"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 69,
+    "question_content": "What is 'model distillation' and what benefit does it provide?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Removing redundant attention heads from a model to reduce its overall parameter count directly",
+      "b": "Training a smaller student model to mimic a larger teacher model's outputs for cheaper inference",
+      "c": "Converting a model from PyTorch to TensorFlow format for cross-platform deployment flexibility",
+      "d": "Splitting a single large model across multiple GPUs using tensor or pipeline parallelism"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 70,
+    "question_content": "In vector databases, what is the difference between IVF (Inverted File Index) and HNSW indexing?",
+    "category": "Embeddings",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "IVF only works with cosine similarity while HNSW only works with Euclidean distance metrics",
+      "b": "IVF partitions vectors into clusters and searches nearby ones; HNSW navigates a proximity graph",
+      "c": "IVF supports real-time updates; HNSW requires complete index rebuilds after every insertion",
+      "d": "IVF is designed for text embeddings only; HNSW is designed for image embeddings exclusively"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 71,
+    "question_content": "What is the 'attention sink' phenomenon observed in autoregressive Transformers?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "When attention heads become inactive during training and stop contributing to model output",
+      "b": "When the first token disproportionately receives high attention regardless of its actual relevance",
+      "c": "When attention weights become uniformly distributed across all tokens losing all selectivity",
+      "d": "When attention computation consumes all available GPU memory causing an out-of-memory crash"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 72,
+    "question_content": "What is 'Constitutional AI' (CAI) as an alignment technique?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Training the model exclusively on government and legal documents for regulatory compliance",
+      "b": "Using written principles to guide AI self-critique and revision, reducing need for human labels",
+      "c": "Restricting the model's vocabulary to prevent generating any potentially harmful word tokens",
+      "d": "Deploying multiple models that check each other through an adversarial voting mechanism"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 73,
+    "question_content": "What is the purpose of a 'stop sequence' when calling an LLM API?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To prevent the model from using certain banned words or phrases in its generated responses",
+      "b": "To define token sequences that signal the model to stop generating and return its response",
+      "c": "To set a hard timeout in seconds after which the API forcefully terminates the request",
+      "d": "To indicate which parts of the prompt the model should skip during its processing step"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 74,
+    "question_content": "What is 'metadata filtering' in vector database retrieval and why is it useful?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Filtering out embedding dimensions that have low variance to speed up similarity calculations",
+      "b": "Narrowing vector search results using structured attributes like date, source, or category tags",
+      "c": "Removing duplicate vectors from the database before performing the nearest neighbor search",
+      "d": "Applying a minimum similarity threshold to exclude low-confidence matches from the results"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 75,
+    "question_content": "What is 'QLoRA' and how does it extend the original LoRA technique?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It applies LoRA adapters to the query projections only, ignoring keys and values entirely",
+      "b": "It combines 4-bit quantized base weights with LoRA adapters, enabling fine-tuning on small GPUs",
+      "c": "It uses quadratic learning rate scheduling with LoRA to achieve faster convergence speeds",
+      "d": "It stacks multiple LoRA adapters in sequence to increase total trainable parameter capacity"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 76,
+    "question_content": "What is 'A/B testing' in the context of deploying competing LLM model versions?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Training two models on different datasets and picking the one with lower training loss overall",
+      "b": "Splitting live user traffic between model versions and comparing their real-world performance metrics",
+      "c": "Running both models offline on the same benchmark dataset and comparing their accuracy scores",
+      "d": "Deploying model A in one region and model B in another region based on user language"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 77,
+    "question_content": "What does the 'max_tokens' parameter control when making an LLM API call?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "The total size of the context window including both the input prompt and model response",
+      "b": "The maximum number of tokens the model is allowed to generate in its response output",
+      "c": "The number of candidate tokens considered at each generation step before sampling occurs",
+      "d": "The maximum length of the system prompt measured in tokens before it gets truncated"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 78,
+    "question_content": "What is 'token healing' in the context of constrained LLM generation?",
+    "category": "Tokenization",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Automatically correcting misspelled tokens by replacing them with the nearest vocabulary match",
+      "b": "Rolling back the last prompt token and re-tokenizing it jointly with the generated continuation",
+      "c": "Inserting padding tokens between sentences to improve the model's attention alignment quality",
+      "d": "Replacing rare tokens with their most common synonym to improve generation fluency overall"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 79,
+    "question_content": "What is 'retrieval-augmented fine-tuning' (RAFT) and how does it improve RAG systems?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Fine-tuning the retriever and generator jointly end-to-end using one shared loss function",
+      "b": "Fine-tuning the LLM on question-context triples including relevant and distractor documents",
+      "c": "Using retrieval results to auto-generate synthetic fine-tuning data for the base model",
+      "d": "Replacing the retriever with a fine-tuned classifier that selects documents by category"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 80,
+    "question_content": "What is the purpose of 'feature stores' in an ML engineering workflow?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Storing and versioning raw training datasets with lineage tracking for audit compliance",
+      "b": "Centralizing computed features so training and serving pipelines use consistent transformations",
+      "c": "Managing GPU cluster resources and scheduling model training jobs across available machines",
+      "d": "Storing model configuration files and hyperparameters used across different training runs"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 81,
+    "question_content": "What is 'sliding window attention' and what problem does it solve?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It slides the attention computation across batches to enable processing of infinite sequences",
+      "b": "Each token attends only to a fixed local window of neighbors, reducing quadratic cost to linear",
+      "c": "It slides the context window forward during generation, dropping the oldest tokens as it goes",
+      "d": "It applies different attention heads to different windows of the sequence in a round-robin style"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 82,
+    "question_content": "What is 'multi-query attention' (MQA) and why was it introduced?",
+    "category": "Attention Mechanisms",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It allows the model to process multiple user queries in a single forward pass for efficiency",
+      "b": "All query heads share a single key and value head, dramatically reducing KV-cache memory usage",
+      "c": "It applies attention to multiple representation spaces and averages the results per token",
+      "d": "It replaces standard attention with a learned routing mechanism for each query head pair"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 83,
+    "question_content": "What is the 'Needle in a Haystack' test for evaluating LLMs?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "A benchmark measuring how well a model retrieves rare tokens from its training data corpus",
+      "b": "A test that places a key fact at varying positions in a long context to measure recall accuracy",
+      "c": "An evaluation that measures the model's ability to find bugs in large and complex codebases",
+      "d": "A test that checks whether the model can identify the most important sentence in a document"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 84,
+    "question_content": "In MLOps, what is 'model observability' and why is it critical for LLM applications?",
+    "category": "MLOps",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The ability to view the model's internal weight matrices in real-time during inference",
+      "b": "Monitoring model behavior through logging, tracing, and metrics to detect issues in production",
+      "c": "Making the model's architecture publicly available so external researchers can audit its design",
+      "d": "Recording every user prompt and response for manual review by the quality assurance team"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 85,
+    "question_content": "What is 'structured output' in the context of LLM APIs and why does it matter?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Organizing the model's training data into structured tables before the pre-training stage begins",
+      "b": "Constraining the model to output valid formats like JSON schemas for reliable application parsing",
+      "c": "Structuring the system prompt into clearly labeled sections for better instruction following",
+      "d": "Breaking long model responses into numbered paragraphs for improved human readability"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 86,
+    "question_content": "What is 'Retrieval-Interleaved Generation' (RIG) and how does it differ from standard RAG?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It retrieves documents from multiple databases simultaneously and merges all results together",
+      "b": "The model retrieves additional context mid-generation as needed, rather than only before generating",
+      "c": "It interleaves retrieval results with few-shot examples in the prompt for better performance",
+      "d": "It alternates between two different LLMs for generation and retrieval in a round-robin pattern"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 87,
+    "question_content": "What is the role of the 'projection matrices' (W_Q, W_K, W_V) in the attention mechanism?",
+    "category": "Transformer Architecture",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "They compress the input sequence length to a fixed size regardless of the original token count",
+      "b": "They project input embeddings into separate query, key, and value spaces for attention scoring",
+      "c": "They normalize the input embeddings so they have zero mean and unit variance per dimension",
+      "d": "They convert token IDs into continuous vectors before the first attention layer processes them"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 88,
+    "question_content": "What is the difference between 'extractive' and 'abstractive' summarization in NLP?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Extractive summarization works on structured data; abstractive only works on unstructured text",
+      "b": "Extractive selects and copies existing sentences; abstractive generates new paraphrased text",
+      "c": "Extractive requires a fine-tuned model; abstractive works with any off-the-shelf LLM directly",
+      "d": "Extractive produces longer summaries than abstractive for the same input document length"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 89,
+    "question_content": "What is 'continuous batching' (also called 'iteration-level batching') in LLM serving?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Batching incoming requests by topic similarity so the model can reuse its KV-cache entries",
+      "b": "Dynamically inserting new requests into a running batch as existing requests finish generating",
+      "c": "Splitting one long request into multiple smaller batches to fit within GPU memory limits",
+      "d": "Continuously retraining the model on recent queries to keep it updated with latest information"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 90,
+    "question_content": "What does 'zero-shot classification' mean when using an LLM?",
+    "category": "Prompt Engineering",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Training a classifier from scratch using zero pre-existing labeled data through self-supervision",
+      "b": "Asking the model to classify inputs into categories it has never been explicitly trained to predict",
+      "c": "Using an embedding model to cluster inputs into groups without providing any category labels",
+      "d": "Running inference with the model's classification head completely removed from the architecture"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 91,
+    "question_content": "What is 'Prefix Tuning' and how does it relate to prompt-based fine-tuning methods?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It prepends learned continuous vectors to the input that are optimized during task-specific training",
+      "b": "It fine-tunes only the first few layers of the model while keeping all deeper layers frozen",
+      "c": "It adds a task-specific classification head on top of the model's final hidden state output",
+      "d": "It trains a separate small model that generates optimal text prefixes for the main model"
+    },
+    "correct_response": "a"
+  },
+  {
+    "question_nr": 92,
+    "question_content": "What is the purpose of an 'evaluation harness' like lm-evaluation-harness in LLM development?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "To visually inspect the model's attention patterns layer by layer for debugging purposes",
+      "b": "To run standardized benchmarks across models consistently for reproducible comparisons",
+      "c": "To automatically fine-tune the model on evaluation datasets until it passes all benchmarks",
+      "d": "To generate synthetic test data that covers edge cases the training set may have missed"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 93,
+    "question_content": "What is 'context distillation' as used in LLM training?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Compressing the context window by removing tokens with the lowest attention scores overall",
+      "b": "Training the model to internalize system prompt behavior so it is not needed at inference",
+      "c": "Extracting the most important sentences from long documents to fit the context window",
+      "d": "Distilling the retriever and generator into one single unified model for simpler deployment"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 94,
+    "question_content": "What is the 'logit bias' parameter available in some LLM APIs used for?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Correcting systematic biases in the model's training data by adjusting the loss function",
+      "b": "Adding fixed values to specific token logits before sampling to encourage or suppress them",
+      "c": "Biasing the model to prefer shorter responses by penalizing tokens later in the sequence",
+      "d": "Adjusting the model's internal attention biases to focus on specific parts of the prompt"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 95,
+    "question_content": "What is 'multi-vector retrieval' and how does it improve search quality?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Storing each document in multiple vector databases for redundancy and fault tolerance backup",
+      "b": "Representing each document as multiple vectors (e.g., per token) for finer-grained matching",
+      "c": "Embedding the query multiple times with different random seeds and averaging the results",
+      "d": "Using multiple distance metrics simultaneously and combining their scores with a weighted sum"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 96,
+    "question_content": "What is 'prompt caching' and how does it reduce costs when calling LLM APIs?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Storing the model's final generated response so identical prompts return cached text instantly",
+      "b": "Reusing previously computed KV-cache from a shared prompt prefix across multiple requests",
+      "c": "Compressing the prompt tokens using a smaller model before sending them to the main model",
+      "d": "Caching the tokenized version of the prompt to skip the tokenization step on repeated calls"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 97,
+    "question_content": "What is 'hallucination detection' and what approaches are used for it in LLM applications?",
+    "category": "Evaluation Metrics",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Scanning the model's attention weights to find tokens that received abnormally low scores",
+      "b": "Checking generated claims against source documents or knowledge bases for factual consistency",
+      "c": "Measuring the model's perplexity on its own output to find tokens it was uncertain about",
+      "d": "Comparing the model's output to its training data to detect verbatim memorized sequences"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 98,
+    "question_content": "What is 'instruction tuning' and how does it differ from standard supervised fine-tuning?",
+    "category": "Fine-tuning & RLHF",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It trains the model to output only structured JSON by constraining the decoding vocabulary",
+      "b": "It fine-tunes on diverse instruction-response pairs so the model learns to follow varied prompts",
+      "c": "It only updates the model's embedding layer while keeping all transformer block weights frozen",
+      "d": "It trains using reinforcement learning signals instead of supervised cross-entropy loss"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 99,
+    "question_content": "What is 'pipeline parallelism' in the context of training or serving large language models?",
+    "category": "LLM Inference & Optimization",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Running the tokenizer, model, and post-processing steps concurrently in separate threads",
+      "b": "Splitting the model's layers across multiple GPUs so each device handles a subset of layers",
+      "c": "Processing multiple input batches in parallel on the same GPU using time-multiplexed scheduling",
+      "d": "Parallelizing the attention computation across heads by assigning each head to a separate core"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 100,
+    "question_content": "What is 'agentic RAG' and how does it differ from a basic retrieve-then-generate pipeline?",
+    "category": "RAG",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It uses a separate agent model to pre-filter documents before they reach the main LLM",
+      "b": "The LLM autonomously decides when, what, and how to retrieve, iterating until it has enough information",
+      "c": "It replaces the vector database with a web search API for broader real-time information access",
+      "d": "Multiple specialized RAG pipelines run in parallel and a voting mechanism selects the best answer"
+    },
+    "correct_response": "b"
+  }
+]

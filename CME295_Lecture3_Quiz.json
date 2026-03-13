@@ -1,0 +1,422 @@
+[
+  {
+    "question_nr": 1,
+    "question_content": "Under the modern definition, why is BERT NOT considered a Large Language Model (LLM)?",
+    "category": "LLM Definition",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "It has fewer than one billion trainable parameters, which falls below the LLM threshold",
+      "b": "It is an encoder-only model that does not produce text as output during inference",
+      "c": "It was trained on an insufficient number of data tokens compared to modern standards",
+      "d": "It relies on cross-attention layers which are incompatible with the LLM architecture"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 2,
+    "question_content": "Which architectural modification is applied to the original transformer decoder to create the backbone of modern LLMs?",
+    "category": "LLM Definition",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "The feedforward neural network layers are replaced with lightweight convolutional blocks",
+      "b": "The masked self-attention mechanism is swapped for full bidirectional attention layers",
+      "c": "The cross-attention component is removed since there is no encoder to attend to",
+      "d": "The layer normalization blocks are removed entirely to reduce overall compute cost"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 3,
+    "question_content": "What are the three dimensions that make a language model 'large' in the LLM definition?",
+    "category": "LLM Definition",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Model size in parameters, volume of training data in tokens, and required compute in FLOPs",
+      "b": "Vocabulary size in unique tokens, maximum context length, and total number of attention heads",
+      "c": "Total number of stacked layers, embedding vector dimension, and mini-batch size during training",
+      "d": "Wall-clock training time in hours, inference throughput in tokens, and peak memory footprint"
+    },
+    "correct_response": "a"
+  },
+  {
+    "question_nr": 4,
+    "question_content": "In a Mixture of Experts (MoE) architecture, what is the role of the gate network G?",
+    "category": "Mixture of Experts",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "It compresses the input token representation into a compact lower-dimensional latent space",
+      "b": "It determines which expert networks should be involved in processing a given input token",
+      "c": "It merges and normalizes the outputs from all expert networks into a single embedding",
+      "d": "It dynamically adjusts the learning rate assigned to each expert during backpropagation"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 5,
+    "question_content": "What is the key difference between a dense MoE and a sparse MoE?",
+    "category": "Mixture of Experts",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Dense MoE uses larger expert networks with more parameters than sparse MoE experts use",
+      "b": "Dense MoE lets all experts contribute with varying weights while sparse activates only top-k",
+      "c": "Dense MoE is applied exclusively during training while sparse MoE is used only at inference",
+      "d": "Dense MoE shares all parameters across expert networks while sparse keeps them fully separate"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 6,
+    "question_content": "In modern LLMs, where are the MoE experts placed within the decoder block and why?",
+    "category": "Mixture of Experts",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "In the attention layer, because it handles the most complex multi-token interaction patterns",
+      "b": "In the normalization layer, because it controls gradient flow and stabilizes expert training",
+      "c": "In the feedforward network, because the large D_FF dimension gives it the most parameters",
+      "d": "In the input embedding layer, because it determines the quality of initial representations"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 7,
+    "question_content": "At what granularity does MoE routing operate in modern LLMs?",
+    "category": "Mixture of Experts",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "At the sequence level, where the entire input sequence is routed to one single expert",
+      "b": "At the layer level, where all tokens within a given layer share the same chosen expert",
+      "c": "At the token level, where each individual token can be routed to a different expert",
+      "d": "At the batch level, where all sequences in the training batch share one expert assignment"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 8,
+    "question_content": "What is 'routing collapse' in the context of MoE training?",
+    "category": "Mixture of Experts",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The router network's gradients vanish during training, completely preventing it from learning",
+      "b": "The router consistently selects the same few experts while the rest remain permanently unused",
+      "c": "All expert networks converge to identical learned weights, fully eliminating specialization",
+      "d": "The router assigns perfectly equal probability to all experts, preventing any specialization"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 9,
+    "question_content": "How does the auxiliary loss function help mitigate routing collapse in MoE models?",
+    "category": "Mixture of Experts",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It penalizes experts producing high output norms to prevent any single expert from dominating",
+      "b": "It forces the gate network to always produce strict one-hot vectors for cleaner routing decisions",
+      "c": "It pushes the token fraction and average routing probability to be uniform across all experts",
+      "d": "It applies strong L2 regularization to all expert weights so that unused experts do not diverge"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 10,
+    "question_content": "What is the primary advantage of scaling model parameters via MoE compared to making a dense model bigger?",
+    "category": "Mixture of Experts",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "MoE models consistently achieve higher accuracy scores on every benchmark regardless of task",
+      "b": "MoE models increase total capacity in parameters without proportionally increasing inference FLOPs",
+      "c": "MoE models completely eliminate the need for GPU memory allocation during inference serving",
+      "d": "MoE models are substantially simpler to train because each expert is optimized fully independently"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 11,
+    "question_content": "Why is greedy decoding (always picking the highest-probability token) not globally optimal for sequence generation?",
+    "category": "Response Generation",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "It introduces excessive randomness into the generated output making the full sequence unpredictable",
+      "b": "It requires significantly more compute per step compared to all sampling-based generation methods",
+      "c": "Choosing the locally best token at each step does not guarantee the highest-probability full sequence",
+      "d": "It can only generate output sequences that are strictly shorter than the model's maximum context"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 12,
+    "question_content": "In beam search with beam width k=2, what happens at each generation step?",
+    "category": "Response Generation",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The model generates exactly two tokens simultaneously within a single efficient forward pass",
+      "b": "All continuations of both current paths are scored and only the two best paths are kept",
+      "c": "Two completely separate models each independently generate a token and results are compared",
+      "d": "The top two candidate tokens are averaged together to produce a single blended output token"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 13,
+    "question_content": "Why does naive beam search without length normalization tend to favor shorter output sequences?",
+    "category": "Response Generation",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Shorter sequences require fewer attention computations which biases the internal model scoring",
+      "b": "The beam width parameter automatically decreases in proportion to the growing sequence length",
+      "c": "Each additional token multiplies a probability below one so longer sequences always score lower",
+      "d": "The effective vocabulary size progressively shrinks as the generated sequence becomes longer"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 14,
+    "question_content": "What does Top-p (nucleus) sampling do when selecting the next token during generation?",
+    "category": "Response Generation",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It randomly selects exactly p tokens from the full vocabulary and samples uniformly among them",
+      "b": "It samples from the smallest set of top tokens whose cumulative probability reaches threshold p",
+      "c": "It applies a hard probability cutoff at value p and permanently removes all tokens falling below",
+      "d": "It partitions the entire vocabulary into p equally sized groups and samples from each one group"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 15,
+    "question_content": "Given token logits [3.0, 1.0, 0.5] and temperature T approaching 0, what happens to the softmax output?",
+    "category": "Temperature",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The distribution becomes perfectly uniform, assigning exactly equal probability to every token",
+      "b": "The distribution becomes extremely spiky, concentrating nearly all probability on the top logit",
+      "c": "All output token probabilities converge to exactly zero, making sampling completely impossible",
+      "d": "The distribution inverts its original ordering, giving the lowest logit the highest probability"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 16,
+    "question_content": "As temperature T approaches infinity in the softmax formula, what distribution do output probabilities converge to?",
+    "category": "Temperature",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "A Gaussian distribution centered on the mean value of all the computed input logit activations",
+      "b": "A Dirac delta distribution placing all of the probability mass on the single highest logit value",
+      "c": "A uniform distribution that assigns exactly equal probability to every token in the vocabulary",
+      "d": "An exponential distribution that disproportionately favors the most rarely occurring tokens"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 17,
+    "question_content": "What is the ONLY source of non-determinism in the entire LLM inference pipeline?",
+    "category": "Temperature",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The random re-initialization of KV cache entries that occurs at every single generation step",
+      "b": "The dropout layers that remain fully active and inject noise into representations at inference",
+      "c": "The sampling step where the next token is drawn randomly from the probability distribution",
+      "d": "The random noise that is injected directly into the attention scores before softmax is applied"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 18,
+    "question_content": "If you want an LLM to write a highly creative and diverse short story, which temperature setting is most appropriate?",
+    "category": "Temperature",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Set T to exactly zero so that the model always outputs the single most likely response",
+      "b": "Use a very low T below 0.3 to keep the generated output tightly controlled and predictable",
+      "c": "Use a high T above 1.0 to flatten the distribution and encourage more diverse token choices",
+      "d": "Temperature has absolutely no measurable effect on the creativity of any generated output"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 19,
+    "question_content": "What is the core idea behind guided decoding during LLM response generation?",
+    "category": "Response Generation",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "A specialized training technique where the model learns structured output formats from data",
+      "b": "A generation-time method that masks invalid next tokens to enforce a target output format",
+      "c": "A prompting strategy where carefully chosen examples guide the model toward correct structure",
+      "d": "A post-processing validation step that corrects formatting errors after generation completes"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 20,
+    "question_content": "What is the difference between zero-shot and few-shot in-context learning?",
+    "category": "Prompting Strategies",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "Zero-shot provides no examples in the prompt while few-shot includes input-output pairs first",
+      "b": "Zero-shot relies on pre-trained weights only while few-shot fine-tunes the model on examples",
+      "c": "Zero-shot is designed only for small models while few-shot requires large-scale model capacity",
+      "d": "Zero-shot processes one token at a time while few-shot processes multiple tokens in parallel"
+    },
+    "correct_response": "a"
+  },
+  {
+    "question_nr": 21,
+    "question_content": "Why might well-crafted zero-shot instructions sometimes outperform few-shot examples in recent models?",
+    "category": "Prompting Strategies",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "Zero-shot consistently avoids exceeding the context window token limits that few-shot hits",
+      "b": "Few-shot examples can over-constrain the model to narrow patterns limiting generalization",
+      "c": "Zero-shot activates a special hidden inference mode that few-shot prompting cannot access",
+      "d": "Few-shot examples always introduce significant amounts of label noise degrading all outputs"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 22,
+    "question_content": "What are the two main benefits of using chain-of-thought (CoT) prompting?",
+    "category": "Prompting Strategies",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It significantly reduces total token usage and substantially speeds up overall inference time",
+      "b": "It improves accuracy through intermediate reasoning steps and makes errors easy to debug",
+      "c": "It completely eliminates model hallucinations and guarantees that every output is factual",
+      "d": "It enables the model to call external tools and execute complex multi-step API workflows"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 23,
+    "question_content": "How does the self-consistency technique improve the robustness of LLM answers?",
+    "category": "Prompting Strategies",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "The model verifies its own answer by generating a complete mathematical proof in a second pass",
+      "b": "Several models of different sizes are ensembled together to produce one single consensus answer",
+      "c": "The model is sampled multiple times in parallel and the most frequent final answer is selected",
+      "d": "The model regenerates the identical answer repeatedly until three consecutive outputs fully match"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 24,
+    "question_content": "What is the purpose of KV caching during autoregressive LLM inference?",
+    "category": "Inference Optimizations",
+    "quizz_type": "classic",
+    "difficulty": "beginner",
+    "response_options": {
+      "a": "To store the query vectors from all previous tokens so they can be reused in future steps",
+      "b": "To avoid recomputing key and value representations for all the previously generated tokens",
+      "c": "To compress the full model weight matrices so that they can fit within available GPU memory",
+      "d": "To cache the final output probability vectors for faster and more efficient token sampling"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 25,
+    "question_content": "Why is KV caching not relevant or needed during the model training phase?",
+    "category": "Inference Optimizations",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "Training uses a completely different attention mechanism that does not need key or value pairs",
+      "b": "Teacher forcing processes all input tokens in parallel so there is no sequential recomputation",
+      "c": "Training relies exclusively on the encoder component which does not need any KV cache logic",
+      "d": "Storing cached key-value pairs would fully block gradient computation during backpropagation"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 26,
+    "question_content": "What specific problem does the PagedAttention technique solve for LLM inference serving?",
+    "category": "Inference Optimizations",
+    "quizz_type": "classic",
+    "difficulty": "intermediate",
+    "response_options": {
+      "a": "It reduces the quadratic time complexity of self-attention down to a linear scaling behavior",
+      "b": "It fully eliminates the need for KV caching by replacing it with learned approximate attention",
+      "c": "It reduces memory fragmentation by allocating the KV cache in small fixed blocks on demand",
+      "d": "It pages the full model weights between CPU and GPU to support models exceeding GPU memory"
+    },
+    "correct_response": "c"
+  },
+  {
+    "question_nr": 27,
+    "question_content": "What is the key idea behind DeepSeek's Multi-Latent Attention (MLA) technique?",
+    "category": "Inference Optimizations",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It runs multiple independent attention mechanisms in parallel to increase the model capacity",
+      "b": "It compresses tokens into a shared low-dimensional latent before projecting to keys and values",
+      "c": "It replaces the standard key-value attention with a learned hash function for constant lookup",
+      "d": "It stores all key and value tensors in CPU memory and streams them to the GPU upon demand"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 28,
+    "question_content": "In speculative decoding, why does verifying k draft tokens in one target model pass cost roughly the same as verifying one?",
+    "category": "Inference Optimizations",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "The draft tokens share identical KV cache entries so absolutely no additional memory is needed",
+      "b": "Inference is memory-bound not compute-bound so processing k tokens in parallel costs the same",
+      "c": "The target model applies sparse attention patterns that skip the majority of all draft tokens",
+      "d": "Draft tokens are automatically quantized to much lower precision consuming negligible FLOPs"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 29,
+    "question_content": "What mathematical property guarantees that speculative decoding produces the exact same distribution as the target model?",
+    "category": "Inference Optimizations",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "The central limit theorem ensures that draft model prediction errors cancel over many tokens",
+      "b": "The acceptance-rejection scheme provably recovers the target distribution via total probability",
+      "c": "KL divergence between draft and target distributions is minimized through joint fine-tuning",
+      "d": "The Markov property of autoregressive generation makes all possible draft models equivalent"
+    },
+    "correct_response": "b"
+  },
+  {
+    "question_nr": 30,
+    "question_content": "How does multi-token prediction differ from standard speculative decoding in its approach to the draft model?",
+    "category": "Inference Optimizations",
+    "quizz_type": "classic",
+    "difficulty": "advanced",
+    "response_options": {
+      "a": "It uses a significantly larger external draft model to achieve much higher acceptance rates",
+      "b": "It embeds the draft model within the main model as multiple heads on the last decoder layer",
+      "c": "It completely eliminates the acceptance-rejection verification step to maximize raw speed",
+      "d": "It operates exclusively during the training phase and provides zero benefits during inference"
+    },
+    "correct_response": "b"
+  }
+]
